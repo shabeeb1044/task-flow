@@ -1,0 +1,515 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * Espresso Design System & Tailwind v4 Tokens (from UIUX.md)
+ * ========================================================================== */
+
+:root {
+  /* Base Palette — Light Mode */
+  --white: #ffffff;
+  --black: #000000;
+
+  --gray-50: #f8f8f8;
+  --gray-100: #f3f3f3;
+  --gray-200: #ededed;
+  --gray-300: #e2e2e2;
+  --gray-400: #c7c7c7;
+  --gray-450: #c7c7c7;
+  --gray-500: #999999;
+  --gray-600: #7c7c7c;
+  --gray-700: #525252;
+  --gray-800: #383838;
+  --gray-900: #171717;
+  --gray-950: #171717;
+
+  --blue-50: #f2f9ff;
+  --blue-200: #c8e6ff;
+  --blue-400: #73bbf6;
+  --blue-500: #0289f7;
+  --blue-600: #007be0;
+  --blue-700: #0070cc;
+
+  --green-50: #f2fdf4;
+  --green-200: #c3f9d3;
+  --green-500: #46b37e;
+  --green-600: #278f5e;
+  --green-700: #137949;
+
+  --red-50: #fff7f7;
+  --red-200: #ffd8d8;
+  --red-500: #e03636;
+  --red-600: #cc2929;
+  --red-700: #b52a2a;
+
+  --amber-50: #fdfaed;
+  --amber-200: #feeda9;
+  --amber-500: #e79913;
+  --amber-600: #db7706;
+  --amber-700: #b35309;
+
+  --violet-50: #fbfaff;
+  --violet-200: #dbd5ff;
+  --violet-500: #6846e3;
+  --violet-600: #5f46c7;
+  --violet-700: #4f3da1;
+
+  --black-200: rgba(0, 0, 0, 0.27);
+  --black-700: rgba(0, 0, 0, 0.72);
+
+  /* Semantic Surface Tokens */
+  --surface-white: var(--white);
+  --surface-cards: var(--white);
+  --surface-modal: var(--white);
+  --surface-menu-bar: var(--gray-50);
+  --surface-selected: var(--white);
+  --surface-gray-1: var(--gray-50);
+  --surface-gray-2: var(--gray-100);
+  --surface-gray-3: var(--gray-200);
+  --surface-gray-4: var(--gray-300);
+  --surface-gray-5: var(--gray-700);
+  --surface-gray-6: var(--gray-800);
+  --surface-gray-7: var(--gray-900);
+
+  --surface-blue-1: var(--blue-50);
+  --surface-blue-2: var(--blue-200);
+  --surface-blue-5: var(--blue-500);
+  --surface-blue-6: var(--blue-600);
+  --surface-blue-7: var(--blue-700);
+
+  --surface-green-1: var(--green-50);
+  --surface-green-2: var(--green-200);
+  --surface-green-5: var(--green-500);
+  --surface-green-6: var(--green-600);
+  --surface-green-7: var(--green-700);
+
+  --surface-red-1: var(--red-50);
+  --surface-red-2: var(--red-200);
+  --surface-red-5: var(--red-500);
+  --surface-red-6: var(--red-600);
+  --surface-red-7: var(--red-700);
+
+  --surface-amber-1: var(--amber-50);
+  --surface-amber-2: var(--amber-200);
+  --surface-amber-5: var(--amber-500);
+  --surface-amber-6: var(--amber-600);
+  --surface-amber-7: var(--amber-700);
+
+  --surface-violet-1: var(--violet-50);
+  --surface-violet-2: var(--violet-200);
+  --surface-violet-5: var(--violet-500);
+  --surface-violet-6: var(--violet-600);
+  --surface-violet-7: var(--violet-700);
+
+  /* Semantic Ink Tokens */
+  --ink-white: var(--white);
+  --ink-gray-1: var(--gray-200);
+  --ink-gray-2: var(--gray-300);
+  --ink-gray-3: var(--gray-400);
+  --ink-gray-4: var(--gray-500);
+  --ink-gray-5: var(--gray-600);
+  --ink-gray-6: var(--gray-700);
+  --ink-gray-7: var(--gray-800);
+  --ink-gray-8: var(--gray-900);
+
+  --ink-blue-2: var(--blue-600);
+  --ink-blue-3: var(--blue-700);
+  --ink-green-2: var(--green-600);
+  --ink-green-3: var(--green-700);
+  --ink-red-2: var(--red-600);
+  --ink-red-3: var(--red-700);
+  --ink-amber-2: var(--amber-600);
+  --ink-amber-3: var(--amber-700);
+  --ink-violet-2: var(--violet-600);
+  --ink-violet-3: var(--violet-700);
+
+  /* Semantic Outline Tokens */
+  --outline-white: var(--white);
+  --outline-gray-1: var(--gray-200);
+  --outline-gray-2: var(--gray-300);
+  --outline-gray-3: var(--gray-400);
+  --outline-gray-4: var(--gray-500);
+  --outline-gray-modals: var(--gray-200);
+  --outline-blue-3: var(--blue-400);
+  --outline-green-3: var(--green-500);
+  --outline-red-3: var(--red-500);
+  --outline-amber-3: var(--amber-500);
+  --outline-violet-3: var(--violet-500);
+
+  /* Elevation & Component Shadows — Light Mode */
+  --elevation-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.14), 0px 0px 1px 0px rgba(0, 0, 0, 0.14), inset 0px 0.25px 1.5px 0px rgba(255, 255, 255, 0.08);
+  --elevation-base: 0px 2px 5px 0px rgba(0, 0, 0, 0.14), 0px 0px 1.5px 0px rgba(0, 0, 0, 0.16), inset 0px 0.25px 1.5px 0px rgba(255, 255, 255, 0.08);
+  --elevation-md: 0px 6px 12px -2px rgba(0, 0, 0, 0.12), 0px 0px 6px 2px rgba(0, 0, 0, 0.03), 0px 0px 1.5px 0px rgba(0, 0, 0, 0.15), inset 0px 0.25px 1.5px 0px rgba(255, 255, 255, 0.08);
+  --elevation-lg: 0px 18px 22px -6px rgba(0, 0, 0, 0.1), 0px 0px 6px 3px rgba(0, 0, 0, 0.03), 0px 0px 1.5px 0px rgba(0, 0, 0, 0.18);
+  --elevation-xl: 0px 24px 30px -8px rgba(0, 0, 0, 0.1), 0px 0px 10px 2px rgba(0, 0, 0, 0.04), 0px 0px 1px 0px rgba(0, 0, 0, 0.2), inset 0px 0.25px 2px 0px rgba(255, 255, 255, 0.15);
+  --elevation-2xl: 0px 44px 52px -10px rgba(0, 0, 0, 0.1), 0px 0px 10px 2px rgba(0, 0, 0, 0.03), 0px 0px 1.5px 0px rgba(0, 0, 0, 0.25), inset 0px 0.1px 2px 0px rgba(255, 255, 255, 0.08);
+
+  --shadow-switch: 0px 3px 3px 0px rgba(0, 0, 0, 0.05);
+  --shadow-checkbox-hover: 0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+  --shadow-textarea-active: 0px 1px 4px 0px rgba(0, 0, 0, 0.1);
+
+  --focus-shadow-gray: 0px 0px 0px 2px rgba(201, 201, 201, 0.9);
+  --focus-shadow-blue: 0px 0px 0px 2px rgba(101, 185, 252, 0.9);
+  --focus-shadow-green: 0px 0px 0px 2px rgba(94, 210, 156, 0.9);
+  --focus-shadow-red: 0px 0px 0px 2px rgba(250, 156, 157, 0.9);
+  --focus-shadow-amber: 0px 0px 0px 2px rgba(255, 218, 124, 0.9);
+}
+
+.dark {
+  /* Base Palette — Dark Mode */
+  --white: #0f0f0f;
+  --black: #ffffff;
+
+  --gray-50: #f8f8f8;
+  --gray-100: #d9d9d9;
+  --gray-200: #afafaf;
+  --gray-250: #999999;
+  --gray-300: #808080;
+  --gray-400: #717171;
+  --gray-450: #575757;
+  --gray-500: #424242;
+  --gray-600: #343434;
+  --gray-700: #2b2b2b;
+  --gray-800: #232323;
+  --gray-900: #1c1c1c;
+  --gray-950: #0f0f0f;
+
+  --blue-50: #0c2238;
+  --blue-200: #13395d;
+  --blue-400: #3294e3;
+  --blue-500: #1580d8;
+  --blue-600: #155999;
+  --blue-700: #8cc1ec;
+
+  --green-50: #0d281c;
+  --green-200: #14432d;
+  --green-500: #0c9150;
+  --green-600: #077241;
+  --green-700: #78d7a9;
+
+  --red-50: #2d1212;
+  --red-200: #4f1d1d;
+  --red-500: #b01f1f;
+  --red-600: #862020;
+  --red-700: #fe7c7c;
+
+  --amber-50: #2b1f09;
+  --amber-200: #4d350f;
+  --amber-500: #cb6d10;
+  --amber-600: #975215;
+  --amber-700: #ffaa3e;
+
+  --violet-50: #1d1633;
+  --violet-200: #31255a;
+  --violet-500: #5a3eba;
+  --violet-600: #403397;
+  --violet-700: #9f87ed;
+
+  /* Semantic Surface Tokens — Dark Mode */
+  --surface-white: var(--gray-950);
+  --surface-cards: var(--gray-900);
+  --surface-modal: var(--gray-800);
+  --surface-menu-bar: var(--gray-950);
+  --surface-selected: var(--gray-600);
+  --surface-gray-1: var(--gray-800);
+  --surface-gray-2: var(--gray-700);
+  --surface-gray-3: var(--gray-600);
+  --surface-gray-4: var(--gray-500);
+  --surface-gray-5: var(--gray-200);
+  --surface-gray-6: var(--gray-100);
+  --surface-gray-7: var(--gray-50);
+
+  /* Semantic Ink Tokens — Dark Mode */
+  --ink-white: var(--gray-950);
+  --ink-gray-1: var(--gray-800);
+  --ink-gray-2: var(--gray-600);
+  --ink-gray-3: var(--gray-500);
+  --ink-gray-4: var(--gray-400);
+  --ink-gray-5: var(--gray-300);
+  --ink-gray-6: var(--gray-200);
+  --ink-gray-7: var(--gray-100);
+  --ink-gray-8: var(--gray-50);
+
+  --ink-blue-2: var(--blue-400);
+  --ink-blue-3: var(--blue-700);
+  --ink-green-2: var(--green-700);
+  --ink-green-3: var(--green-700);
+  --ink-red-2: var(--red-700);
+  --ink-red-3: var(--red-700);
+  --ink-amber-2: var(--amber-700);
+  --ink-amber-3: var(--amber-700);
+  --ink-violet-2: var(--violet-700);
+  --ink-violet-3: var(--violet-700);
+
+  /* Semantic Outline Tokens — Dark Mode */
+  --outline-white: var(--gray-950);
+  --outline-gray-1: var(--gray-800);
+  --outline-gray-2: var(--gray-600);
+  --outline-gray-3: var(--gray-500);
+  --outline-gray-4: var(--gray-450);
+  --outline-gray-modals: var(--gray-600);
+
+  /* Elevation & Focus Shadows — Dark Mode */
+  --elevation-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.7), 0px 0px 14px 0px rgba(0, 0, 0, 0.18), inset 0px 0.5px 0.5px 0.5px rgba(255, 255, 255, 0.03);
+  --elevation-base: 0px 2px 5px 0px rgba(0, 0, 0, 0.6), 0px 0px 14px 0px rgba(0, 0, 0, 0.18), inset 0px 0.5px 0.5px 0.5px rgba(255, 255, 255, 0.03);
+  --elevation-md: 0px 6px 12px -2px rgba(0, 0, 0, 0.6), 0px 0px 16px 2px rgba(0, 0, 0, 0.2), inset 0px 0.5px 0.5px 0.5px rgba(255, 255, 255, 0.03);
+  --elevation-lg: 0px 18px 20px -8px rgba(0, 0, 0, 0.52), 0px 0px 16px 0px rgba(0, 0, 0, 0.1), inset 0px 0.5px 1.5px 0.5px rgba(255, 255, 255, 0.04);
+  --elevation-xl: 0px 26px 34px -6px rgba(0, 0, 0, 0.42), 0px 0px 14px 2px rgba(0, 0, 0, 0.12), inset 0px 0.5px 1.5px 0.5px rgba(255, 255, 255, 0.04);
+  --elevation-2xl: 0px 44px 52px -4px rgba(0, 0, 0, 0.42), 0px 0px 14px 10px rgba(0, 0, 0, 0.12), inset 0px 0.5px 1.5px 0.5px rgba(255, 255, 255, 0.06);
+
+  --focus-shadow-gray: 0px 0px 0px 3px rgba(70, 70, 70, 0.8);
+  --focus-shadow-blue: 0px 0px 0px 3px rgba(14, 61, 98, 0.8);
+  --focus-shadow-green: 0px 0px 0px 3px rgba(29, 86, 59, 0.8);
+  --focus-shadow-red: 0px 0px 0px 3px rgba(117, 24, 25, 0.8);
+  --focus-shadow-amber: 0px 0px 0px 3px rgba(116, 72, 17, 0.8);
+}
+
+@theme inline {
+  /* Spacing Base Unit (4px; supports 0.5 fractional steps natively in Tailwind v4) */
+  --spacing: 0.25rem;
+
+  /* Fonts */
+  --font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-numeric: "InterVariable", "Inter", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* UI Typography Scale */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.15;
+  --text-2xs--letter-spacing: 0.01em;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.15;
+  --text-xs--letter-spacing: 0.02em;
+
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.15;
+  --text-sm--letter-spacing: 0.02em;
+
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.15;
+  --text-base--letter-spacing: 0.02em;
+
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.15;
+  --text-lg--letter-spacing: 0.01em;
+
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.15;
+  --text-xl--letter-spacing: 0.01em;
+
+  --text-2xl: 1.25rem;
+  --text-2xl--line-height: 1.15;
+  --text-2xl--letter-spacing: 0.01em;
+
+  --text-3xl: 1.5rem;
+  --text-3xl--line-height: 1.15;
+  --text-3xl--letter-spacing: 0.005em;
+
+  /* Prose Typography Scale */
+  --text-p-2xs: 0.6875rem;
+  --text-p-2xs--line-height: 1.6;
+  --text-p-2xs--letter-spacing: 0.01em;
+
+  --text-p-xs: 0.75rem;
+  --text-p-xs--line-height: 1.6;
+  --text-p-xs--letter-spacing: 0.02em;
+
+  --text-p-sm: 0.8125rem;
+  --text-p-sm--line-height: 1.5;
+  --text-p-sm--letter-spacing: 0.02em;
+
+  --text-p-base: 0.875rem;
+  --text-p-base--line-height: 1.5;
+  --text-p-base--letter-spacing: 0.02em;
+
+  --text-p-lg: 1rem;
+  --text-p-lg--line-height: 1.5;
+  --text-p-lg--letter-spacing: 0.02em;
+
+  --text-p-xl: 1.125rem;
+  --text-p-xl--line-height: 1.42;
+  --text-p-xl--letter-spacing: 0.01em;
+
+  --text-p-2xl: 1.25rem;
+  --text-p-2xl--line-height: 1.38;
+  --text-p-2xl--letter-spacing: 0.01em;
+
+  --text-p-3xl: 1.5rem;
+  --text-p-3xl--line-height: 1.2;
+  --text-p-3xl--letter-spacing: 0.005em;
+
+  /* Semantic Colors */
+  --color-surface-white: var(--surface-white);
+  --color-surface-cards: var(--surface-cards);
+  --color-surface-modal: var(--surface-modal);
+  --color-surface-menu-bar: var(--surface-menu-bar);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-gray-1: var(--surface-gray-1);
+  --color-surface-gray-2: var(--surface-gray-2);
+  --color-surface-gray-3: var(--surface-gray-3);
+  --color-surface-gray-4: var(--surface-gray-4);
+  --color-surface-gray-5: var(--surface-gray-5);
+  --color-surface-gray-6: var(--surface-gray-6);
+  --color-surface-gray-7: var(--surface-gray-7);
+
+  --color-surface-blue-1: var(--surface-blue-1);
+  --color-surface-blue-2: var(--surface-blue-2);
+  --color-surface-blue-5: var(--surface-blue-5);
+  --color-surface-blue-6: var(--surface-blue-6);
+  --color-surface-blue-7: var(--surface-blue-7);
+
+  --color-surface-green-1: var(--surface-green-1);
+  --color-surface-green-2: var(--surface-green-2);
+  --color-surface-green-5: var(--surface-green-5);
+  --color-surface-green-6: var(--surface-green-6);
+  --color-surface-green-7: var(--surface-green-7);
+
+  --color-surface-red-1: var(--surface-red-1);
+  --color-surface-red-2: var(--surface-red-2);
+  --color-surface-red-5: var(--surface-red-5);
+  --color-surface-red-6: var(--surface-red-6);
+  --color-surface-red-7: var(--surface-red-7);
+
+  --color-surface-amber-1: var(--surface-amber-1);
+  --color-surface-amber-2: var(--surface-amber-2);
+  --color-surface-amber-5: var(--surface-amber-5);
+  --color-surface-amber-6: var(--surface-amber-6);
+  --color-surface-amber-7: var(--surface-amber-7);
+
+  --color-surface-violet-1: var(--surface-violet-1);
+  --color-surface-violet-2: var(--surface-violet-2);
+  --color-surface-violet-5: var(--surface-violet-5);
+  --color-surface-violet-6: var(--surface-violet-6);
+  --color-surface-violet-7: var(--surface-violet-7);
+
+  --color-ink-white: var(--ink-white);
+  --color-ink-gray-1: var(--ink-gray-1);
+  --color-ink-gray-2: var(--ink-gray-2);
+  --color-ink-gray-3: var(--ink-gray-3);
+  --color-ink-gray-4: var(--ink-gray-4);
+  --color-ink-gray-5: var(--ink-gray-5);
+  --color-ink-gray-6: var(--ink-gray-6);
+  --color-ink-gray-7: var(--ink-gray-7);
+  --color-ink-gray-8: var(--ink-gray-8);
+
+  --color-ink-blue-2: var(--ink-blue-2);
+  --color-ink-blue-3: var(--ink-blue-3);
+  --color-ink-green-2: var(--ink-green-2);
+  --color-ink-green-3: var(--ink-green-3);
+  --color-ink-red-2: var(--ink-red-2);
+  --color-ink-red-3: var(--ink-red-3);
+  --color-ink-amber-2: var(--ink-amber-2);
+  --color-ink-amber-3: var(--ink-amber-3);
+  --color-ink-violet-2: var(--ink-violet-2);
+  --color-ink-violet-3: var(--ink-violet-3);
+
+  --color-outline-white: var(--outline-white);
+  --color-outline-gray-1: var(--outline-gray-1);
+  --color-outline-gray-2: var(--outline-gray-2);
+  --color-outline-gray-3: var(--outline-gray-3);
+  --color-outline-gray-4: var(--outline-gray-4);
+  --color-outline-gray-modals: var(--outline-gray-modals);
+  --color-outline-blue-3: var(--outline-blue-3);
+  --color-outline-green-3: var(--outline-green-3);
+  --color-outline-red-3: var(--outline-red-3);
+  --color-outline-amber-3: var(--outline-amber-3);
+  --color-outline-violet-3: var(--outline-violet-3);
+
+  --color-black-200: var(--black-200);
+  --color-black-700: var(--black-700);
+
+  /* Border Radius Scale */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Elevation & Focus Shadows */
+  --shadow-elevation-sm: var(--elevation-sm);
+  --shadow-elevation-base: var(--elevation-base);
+  --shadow-elevation-md: var(--elevation-md);
+  --shadow-elevation-lg: var(--elevation-lg);
+  --shadow-elevation-xl: var(--elevation-xl);
+  --shadow-elevation-2xl: var(--elevation-2xl);
+
+  --shadow-switch: var(--shadow-switch);
+  --shadow-checkbox-hover: var(--shadow-checkbox-hover);
+  --shadow-textarea-active: var(--shadow-textarea-active);
+
+  --shadow-focus-gray: var(--focus-shadow-gray);
+  --shadow-focus-blue: var(--focus-shadow-blue);
+  --shadow-focus-green: var(--focus-shadow-green);
+  --shadow-focus-red: var(--focus-shadow-red);
+  --shadow-focus-amber: var(--focus-shadow-amber);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 24;
+  }
+
+  body {
+    background-color: var(--surface-white);
+    color: var(--ink-gray-7);
+  }
+
+  .font-numeric {
+    font-family: var(--font-numeric);
+    font-feature-settings: "calt", "cv01", "cv03", "cv04", "cv09", "cv11", "zero";
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 24;
+  }
+
+  .lucide {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--accordion-panel-height, auto);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--accordion-panel-height, auto);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes skeletonMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 320px 0;
+  }
+}
+
+@keyframes pulsate {
+  0% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2, 1.2);
+    opacity: 0;
+  }
+}
+

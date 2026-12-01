@@ -1,0 +1,14 @@
+.ai/
+AGENTS.md
+PLAN.md
+RULES.md
+UIUX.md
+server/tmp-*.js
+*.zip
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+
